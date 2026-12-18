@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-025811-C26C-HePostGreedyQueueAlternatingWordLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3bdef92f142f12900796ff5bb1b41cb2c9a2e06ba91e9becdbaa7840f8e1e968",
+      "source": {
+        "revision": "4e68bd06d910caa5a04b259569b1641d98ab3072",
+        "path": "README.md",
+        "sha256": "d301811b367c0189b11443cbebee396235c9ad7ed22ea41eb57cb3f43cf7d99f",
+        "authors": [
+          "Xiaoyu He",
+          "Logan Post"
+        ],
+        "locator": "arXiv:2512.12077v1, Section 5, page 21, Conjecture 5.5",
+        "prior_credit": "Xiaoyu He and Logan Post posed the conjecture. The pinned TrureTuring development proves the general two-run limit. The final evaluation uses the classical Basel identity."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start with an empty queue and read a binary input word from left to right. For each input bit, remove the head of the queue if the queue is nonempty and its head equals the bit. Otherwise append the bit to the tail. Let $q_n(w)$ be the probability that the final queue is $w$ when the input is uniform over the $2^n$ binary words of length $n$.\n\nProve He and Post's conjecture that the limit exists and satisfies\n\n$$\nc(01)=\\lim_{t\\to\\infty}\\frac{q_{2t+2}(01)}{q_{2t}(\\epsilon)}\n=\\frac{\\pi^2}{6}-1,\n$$\n\nwhere $\\epsilon$ is the empty word.",
+          "title": "The He–Post conjecture for the alternating two-bit queue",
+          "value": "Formalizing this conjecture fixes the exact finite queue process, the length shift, and the normalized limit. The proposition expresses the conjecture at the closed-form value given in the paper."
+        },
+        "zh": {
+          "statement": "从空队列开始，从左到右读取一个二进制词。每读入一位，如果队列非空且队首等于该位，就删去队首。其余情况下，将该位追加到队尾。从长度为 $n$ 的全部 $2^n$ 个二进制词中均匀选取输入，记最终队列为 $w$ 的概率为 $q_n(w)$。\n\n证明 He 和 Post 所猜想的极限存在，且满足\n\n$$\nc(01)=\\lim_{t\\to\\infty}\\frac{q_{2t+2}(01)}{q_{2t}(\\epsilon)}\n=\\frac{\\pi^2}{6}-1,\n$$\n\n其中 $\\epsilon$ 是空词。",
+          "title": "He–Post 关于两位交替队列的猜想",
+          "value": "这项形式化明确规定了有限队列的更新规则、由目标词长度产生的时间偏移和归一化极限，并把原文给出的闭式值写入命题。"
+        }
+      }
+    }
+  }
 }
