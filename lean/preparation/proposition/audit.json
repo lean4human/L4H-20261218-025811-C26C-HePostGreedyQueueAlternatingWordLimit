@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero has one input. The list of its coordinates is empty and the left fold returns its empty initial accumulator.",
+      "clause": "input-order",
+      "conclusion": "Successive accumulators are exactly the greedy buffers of successive input prefixes, so the last accumulator is the queue's endpoint.",
+      "definitions": "List.ofFn lists the Boolean coordinates in increasing index order. The left fold processes them in that order, using the empty list as the initial accumulator.",
+      "dependencies": "The construction uses the ordered finite index type, List.ofFn, List.foldl and the local queue step.",
+      "hypotheses": "The source fixes an initially empty queue and a finite binary input. These are supplied by the accumulator and the Boolean coordinate type.",
+      "nonvacuity": "There are Boolean inputs of every natural length, for example the constant-zero input. The process also applies to the empty input.",
+      "quantifiers": "For every fixed length and every binary input of that length, the same deterministic run starts with an empty queue.",
+      "scope_and_credit": "This is the greedy buffer thread in He and Post's Section 2.1 and it supplies the endpoint event used in their Conjecture 5.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A matching bit at a singleton queue leaves the empty queue. At an empty queue the separate case makes a singleton.",
+      "clause": "matching-head",
+      "conclusion": "On equality the returned list is rest, so precisely the head is deleted and the incoming bit is consumed.",
+      "definitions": "In head :: rest, head is the first queued bit and rest is the ordered tail. Equality tests the same bit against that head.",
+      "dependencies": "The case analysis uses list constructors and decidable Boolean equality. These suffice to express the condition in Equation (2.1).",
+      "hypotheses": "The deletion branch requires a nonempty queue and a matching bit, represented by the cons pattern and the true equality branch.",
+      "nonvacuity": "Reading two consecutive zeroes from the empty queue first creates a singleton and then exercises this deletion branch.",
+      "quantifiers": "For every nonempty Boolean queue and every new bit, the step tests whether the bit matches the current first element.",
+      "scope_and_credit": "The deletion branch implements the rule in He and Post's Equation (2.1) for the greedy algorithm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Appending the first bit creates a singleton. Reading one after zero in an initially empty queue creates the ordered word zero then one.",
+      "clause": "append-at-tail",
+      "conclusion": "The read bit becomes the last element and the existing queue elements are retained in their original order.",
+      "definitions": "Appending the singleton list containing the bit preserves the current queue order. The singleton result for empty input to the step is the same append.",
+      "dependencies": "The step uses Boolean equality, the empty-list case and list append, which determine the append outcome completely.",
+      "hypotheses": "The cons branch appends when its head equality test is false. The empty queue always uses the singleton result.",
+      "nonvacuity": "Starting empty and reading zero followed by one exercises both the empty and unequal-head append cases.",
+      "quantifiers": "The append case covers every incoming bit when the queue is empty and every incoming bit unequal to a nonempty queue's head.",
+      "scope_and_credit": "This is the concatenation branch of the greedy recurrence in He and Post's Section 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the empty word has probability one and all other endpoints have probability zero. Unreachable endpoints at any length give empty subtypes.",
+      "clause": "fair-probability",
+      "conclusion": "Casting the event cardinality to the reals and dividing by the positive real power of two produces exactly the endpoint probability.",
+      "definitions": "Functions from Fin n to Bool are in bijection with length-n binary words. The subtype keeps exactly the inputs whose left fold ends at the specified word.",
+      "dependencies": "The finite cardinality, real cast and real division depend on Mathlib and the local greedy fold. Upstream q counts the same event using length-indexed vectors.",
+      "hypotheses": "Uniform selection gives weight 2 to the power minus n to each input, which is also the joint law of n independent fair bits.",
+      "nonvacuity": "The input sample space has cardinality 2 to the power n, which is positive even at zero. Both requested endpoint events are reachable at their designated times.",
+      "quantifiers": "The definition works for every natural input length n and every finite Boolean queue word, with the event ranging over all length-n inputs.",
+      "scope_and_credit": "The probability matches the q definition in He and Post's Section 2.1. Uniform finite words give the same prefix law as fair infinite inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence starts at t = 0, where the evaluation times are two and zero respectively, with the denominator equal to one.",
+      "clause": "natural-index",
+      "conclusion": "The formula states ordinary convergence of the naturally indexed real sequence as its index goes to infinity.",
+      "definitions": "The binder gives t type ℕ. In the target its two evaluation times are natural arithmetic expressions in that variable.",
+      "dependencies": "The natural index and Mathlib's atTop and Tendsto provide the domains and the convergence relation.",
+      "hypotheses": "Natural indexing enforces precisely the manuscript's nonnegative time convention and allows terms starting at zero.",
+      "nonvacuity": "The natural numbers are unbounded and their atTop filter is nontrivial. Every natural index has a defined ratio with positive denominator.",
+      "quantifiers": "The convergence sequence includes every natural t and runs along the atTop filter, which captures all sufficiently large natural indices.",
+      "scope_and_credit": "The time index is the one used in He and Post's definition of c(w) immediately before Conjecture 5.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the denominator is one. Of the four two-bit inputs, only zero followed by one ends at the requested word, so the ratio starts at one quarter.",
+      "clause": "shifted-ratio",
+      "conclusion": "The formal ratio is precisely q_{2t+2}(01) divided by q_{2t}(epsilon), the sequence that defines c(01).",
+      "definitions": "The list [false, true] represents the ordered word 01 of length two and [] represents the empty word. The general shift by word length therefore gives two.",
+      "dependencies": "The ratio uses the local count for both terms. The upstream theorem has the same shift 2t+a+b, and the two run lengths one specialize it to this input time.",
+      "hypotheses": "Both terms use the same fair-binary greedy queue law. The endpoints are fixed and the denominator event is the empty queue at an even time.",
+      "nonvacuity": "Proposition 2.2 gives the positive central binomial weight for the denominator. Repeating the two-zero block t times also reaches the empty queue at time 2t.",
+      "quantifiers": "For every natural t the numerator uses 2t+2 input bits and the denominator uses 2t input bits.",
+      "scope_and_credit": "Section 5 of the He and Post paper supplies the normalization, and Conjecture 5.5 selects the word 01.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first series index h = 0 contributes one quarter because the real natural power with exponent zero is one and the cancelled factor is positive there.",
+      "clause": "limit-value",
+      "conclusion": "The theorem gives a convergent sum starting at h = 0. The factor h to the power zero is one, and cancelling h+1 leaves the reciprocal square of h+2. The Basel identity gives π²/6 − 1 after removing the first reciprocal square.",
+      "definitions": "Filter.atTop gives the natural time limit. The real neighborhood expression represents the square of pi divided by six, with one subtracted.",
+      "dependencies": "The target uses Mathlib's real topology, real pi and natural powers. The proof route uses the pinned tendsto_twoRuns theorem and the classical Basel identity.",
+      "hypotheses": "The specialized upstream theorem takes head bit false and positive first run length one, with second run length one. The finite input identification preserves the endpoint counts and their fair weights.",
+      "nonvacuity": "The positive denominator gives a genuine ratio at every natural t. The reciprocal square series from two is summable and has a positive value.",
+      "quantifiers": "Tendsto quantifies over every neighborhood of the stated real constant and requires the sequence to lie there for all sufficiently large natural t.",
+      "scope_and_credit": "Xiaoyu He and Logan Post proposed the fixed-word value. Trureturing provides the two-run theorem, and the written proof credited to Codex supplies the specialization and evaluation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5b5023677b4849eaa95a7e7fa898a8e9533b0c07a9772dfcba329ae7ce61b571",
+  "repository": "lean4human/L4H-20261218-025811-C26C-HePostGreedyQueueAlternatingWordLimit",
+  "reviewer_operation": "site-review-avc8wgu4EI3OIgkxxW7VmFRZhix8rzg1xnKeVfZNllA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven findings cover the ordered input, both queue actions, the endpoint probability, the time domain, the length shift and the asserted real convergence. The denominator is positive for every index by the source's central binomial formula and by the repeated-zero-pair witness. Section 2.1 and Proposition 2.2 ground the definitions and normalization. Section 5 of the original paper gives the shift by word length and Conjecture 5.5 specifies 01 and π²/6 − 1. The frozen README and Target.lean match the bytes at the recorded source revision. Their SHA-256 digests are d301811b367c0189b11443cbebee396235c9ad7ed22ea41eb57cb3f43cf7d99f and 3bdef92f142f12900796ff5bb1b41cb2c9a2e06ba91e9becdbaa7840f8e1e968 respectively. The revision-one English and Simplified Chinese publication statements have identical displayed formulas. Both give the same queue rules and credit Xiaoyu He and Logan Post. The original-conjecture citation identifies the 2025 arXiv v1 paper and its page 21. The written-proof citation points to import issue 64 and the comment matches the supplied proof text up to final line breaks. The proof's Trureturing citation points to tendsto_twoRuns at line 445 in the pinned file. The ordered-vector correspondence, the specialization to two singleton runs and the Basel evaluation check the stated value by static review.\n\nhttps://arxiv.org/pdf/2512.12077v1#page=21 https://github.com/lean4human/problems-problems/issues/64#issuecomment-7828562158 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Probability/HePostExcursionStages.lean#L445",
+  "source_digest": "d301811b367c0189b11443cbebee396235c9ad7ed22ea41eb57cb3f43cf7d99f",
+  "target_id": "proposition"
+}

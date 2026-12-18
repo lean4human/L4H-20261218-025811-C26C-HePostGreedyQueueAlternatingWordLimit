@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Start with an empty queue and read a binary input word from left to right.",
+      "id": "input-order",
+      "lean_fragment": "(List.ofFn input).foldl hePostGreedyQueueStep []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each input bit, remove the head of the queue if the queue is nonempty and its head equals the bit.",
+      "id": "matching-head",
+      "lean_fragment": "| head :: rest => if head = bit then rest else queue ++ [bit]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Otherwise append the bit to the tail.",
+      "id": "append-at-tail",
+      "lean_fragment": "| [] => [bit]\n  | head :: rest => if head = bit then rest else queue ++ [bit]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q_n(w)$ be the probability that the final queue is $w$ when the input is uniform over the $2^n$ binary words of length $n$.",
+      "id": "fair-probability",
+      "lean_fragment": "(Nat.card {input : Fin n → Bool //\n    (List.ofFn input).foldl hePostGreedyQueueStep [] = word} : ℝ) / (2 : ℝ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $t$ ranges over the nonnegative integers.",
+      "id": "natural-index",
+      "lean_fragment": "fun t : ℕ =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c(01)=\\lim_{t\\to\\infty}\\frac{q_{2t+2}(01)}{q_{2t}(\\epsilon)}",
+      "id": "shifted-ratio",
+      "lean_fragment": "hePostGreedyQueueProbability (2 * t + 2) [false, true] /\n      hePostGreedyQueueProbability (2 * t) []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=\\frac{\\pi^2}{6}-1,",
+      "id": "limit-value",
+      "lean_fragment": "Filter.Tendsto\n    (fun t : ℕ => hePostGreedyQueueProbability (2 * t + 2) [false, true] /\n      hePostGreedyQueueProbability (2 * t) [])\n    Filter.atTop\n    (𝓝 (Real.pi ^ (2 : ℕ) / 6 - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e68bd06d910caa5a04b259569b1641d98ab3072",
+  "reading": {
+    "en": {
+      "contribution": "The calculation selects the final word consisting of zero followed by one. The two runs each contain a single bit, so the theorem gives the sum of reciprocal squares starting at two. The Basel identity evaluates that sum.",
+      "credit": "Xiaoyu He and Logan Post posed the conjecture in their paper on binary shuffle squares. Trureturing supplies the theorem for words with two runs. The written proof credited to Codex specializes that theorem and evaluates the resulting series.",
+      "motivation": "The greedy queue arose in the study of binary shuffle squares. Its final word records what the greedy procedure leaves unmatched. Normalizing by the probability of an empty queue makes it possible to compare the long run frequencies of particular final words.",
+      "statement": "Start with an empty queue and read a binary input word from left to right. For each input bit, remove the head of the queue if the queue is nonempty and its head equals the bit. Otherwise append the bit to the tail. Let $q_n(w)$ be the probability that the final queue is $w$ when the input is uniform over the $2^n$ binary words of length $n$.\n\nProve He and Post's conjecture that the limit exists and satisfies\n\n$$\nc(01)=\\lim_{t\\to\\infty}\\frac{q_{2t+2}(01)}{q_{2t}(\\epsilon)}\n=\\frac{\\pi^2}{6}-1,\n$$\n\nwhere $\\epsilon$ is the empty word.",
+      "title": "The He–Post conjecture for the alternating two-bit queue"
+    },
+    "zh": {
+      "contribution": "计算选取先零后一的终态词。两段都只有一位，因此定理给出的级数是从二开始的平方倒数之和。巴塞尔恒等式给出这个和的值。",
+      "credit": "Xiaoyu He 和 Logan Post 在研究二进制交错平方词的论文中提出这一猜想。Trureturing 提供两段词的定理。署名为 Codex 的书面证明取该定理的特例并计算所得级数。",
+      "motivation": "贪心队列来自对二进制交错平方词的研究。队列的终态记录贪心过程留下的未匹配字位。用空队列的概率作归一化基准，可以比较各个终态词的长期出现频率。",
+      "statement": "从空队列开始，从左到右读取一个二进制词。每读入一位，如果队列非空且队首等于该位，就删去队首。其余情况下，将该位追加到队尾。从长度为 $n$ 的全部 $2^n$ 个二进制词中均匀选取输入，记最终队列为 $w$ 的概率为 $q_n(w)$。\n\n证明 He 和 Post 所猜想的极限存在，且满足\n\n$$\nc(01)=\\lim_{t\\to\\infty}\\frac{q_{2t+2}(01)}{q_{2t}(\\epsilon)}\n=\\frac{\\pi^2}{6}-1,\n$$\n\n其中 $\\epsilon$ 是空词。",
+      "title": "He–Post 关于两位交替队列的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-025811-C26C-HePostGreedyQueueAlternatingWordLimit",
+  "review_scope": {
+    "boundary_cases": "Empty input leaves the queue empty. Reading into an empty queue makes a singleton. A matching singleton head is removed. Two input bits equal to the desired word reach that word, so at t = 0 the quotient is one quarter. Each queue step changes length by one, consistent with the even input times for the length-two word and the empty word.",
+    "correspondence": {
+      "conclusion": "The real ratio of the probability of ending at zero followed by one after 2t+2 bits to the probability of ending empty after 2t bits converges to π²/6 − 1.",
+      "correspondence": "The frozen README gives the original normalization and the Lean target expresses it as Filter.Tendsto at Filter.atTop into the real neighborhood of the stated constant. The English and Simplified Chinese publication statements use identical displayed formulas and both credit Xiaoyu He and Logan Post.",
+      "definitions": "Equation (2.1) and the fair endpoint probability in Section 2.1 give the queue and probability used here. The left fold runs the greedy rule from the empty list on the ordered Boolean input, with false for zero and true for one. The endpoint subtype cardinality divided by the total number of words gives q.",
+      "hypotheses": "The input bits are independent and fair, equivalently uniform among all words of the fixed length. Natural time and the endpoint word are fixed by the statement. These choices are built into the closed proposition.",
+      "reviewer": "site-review-avc8wgu4EI3OIgkxxW7VmFRZhix8rzg1xnKeVfZNllA",
+      "scope": "The registered proposition is Conjecture 5.5 for the fixed word zero followed by one. The pinned two-run theorem and the written Basel calculation support that specialization. The theorem has its own broader scope.",
+      "source_statement": "He and Post, arXiv:2512.12077v1, Section 5, page 21, define c(w) with the shift by the length of w and state c(01) = π²/6 − 1 in Conjecture 5.5. Revision 1 pins the manuscript and target to commit 4e68bd06d910caa5a04b259569b1641d98ab3072."
+    },
+    "dependencies": "The target uses Mathlib for finite cardinality, real arithmetic and topology. The independent proof route identifies the ordered Boolean functions with the upstream length-indexed vectors, applies the pinned two-run theorem and evaluates the shifted reciprocal square series using the Basel identity.",
+    "domains": "Bits are Boolean, queue words are finite lists in order, and a length-n input assigns a Boolean to each index of Fin n. The time variable is an unbounded natural number. Probabilities, the ratio and its limit are real.",
+    "nonvacuity": "The denominator q at time 2t is positive for every t by Proposition 2.2. The word formed by t pairs of zeroes is also a direct witness in the denominator event, including the empty word at zero. Appending zero then one gives a witness in the numerator event for every t.",
+    "preparer": "site-publication-4e68bd06d910caa5a04b259569b1641d98ab3072",
+    "reviewer": "site-review-avc8wgu4EI3OIgkxxW7VmFRZhix8rzg1xnKeVfZNllA",
+    "source_sha256": "d301811b367c0189b11443cbebee396235c9ad7ed22ea41eb57cb3f43cf7d99f",
+    "target_digest": "3bdef92f142f12900796ff5bb1b41cb2c9a2e06ba91e9becdbaa7840f8e1e968"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiaoyu He",
+      "Logan Post"
+    ],
+    "locator": "arXiv:2512.12077v1, Section 5, page 21, Conjecture 5.5",
+    "path": "README.md",
+    "prior_credit": "Xiaoyu He and Logan Post posed the conjecture. The pinned TrureTuring development proves the general two-run limit. The final evaluation uses the classical Basel identity.",
+    "revision": "4e68bd06d910caa5a04b259569b1641d98ab3072",
+    "sha256": "d301811b367c0189b11443cbebee396235c9ad7ed22ea41eb57cb3f43cf7d99f"
+  },
+  "source_digest": "d301811b367c0189b11443cbebee396235c9ad7ed22ea41eb57cb3f43cf7d99f",
+  "sources": {
+    "README.md": {
+      "sha256": "d301811b367c0189b11443cbebee396235c9ad7ed22ea41eb57cb3f43cf7d99f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Topology\n\nprivate def hePostGreedyQueueStep (queue : List Bool) (bit : Bool) : List Bool :=\n  match queue with\n  | [] => [bit]\n  | head :: rest => if head = bit then rest else queue ++ [bit]\n\nprivate noncomputable def hePostGreedyQueueProbability (n : ℕ) (word : List Bool) : ℝ :=\n  (Nat.card {input : Fin n → Bool //\n    (List.ofFn input).foldl hePostGreedyQueueStep [] = word} : ℝ) / (2 : ℝ) ^ n\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun t : ℕ => hePostGreedyQueueProbability (2 * t + 2) [false, true] /\n      hePostGreedyQueueProbability (2 * t) [])\n    Filter.atTop\n    (𝓝 (Real.pi ^ (2 : ℕ) / 6 - 1))\n",
+    "state": "preparing",
+    "target_digest": "3bdef92f142f12900796ff5bb1b41cb2c9a2e06ba91e9becdbaa7840f8e1e968"
+  },
+  "target_id": "proposition"
+}
