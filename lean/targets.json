@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3bdef92f142f12900796ff5bb1b41cb2c9a2e06ba91e9becdbaa7840f8e1e968",
-      "source": {
-        "revision": "4e68bd06d910caa5a04b259569b1641d98ab3072",
-        "path": "README.md",
-        "sha256": "d301811b367c0189b11443cbebee396235c9ad7ed22ea41eb57cb3f43cf7d99f",
-        "authors": [
-          "Xiaoyu He",
-          "Logan Post"
-        ],
-        "locator": "arXiv:2512.12077v1, Section 5, page 21, Conjecture 5.5",
-        "prior_credit": "Xiaoyu He and Logan Post posed the conjecture. The pinned TrureTuring development proves the general two-run limit. The final evaluation uses the classical Basel identity."
-      },
       "reading": {
         "en": {
           "statement": "Start with an empty queue and read a binary input word from left to right. For each input bit, remove the head of the queue if the queue is nonempty and its head equals the bit. Otherwise append the bit to the tail. Let $q_n(w)$ be the probability that the final queue is $w$ when the input is uniform over the $2^n$ binary words of length $n$.\n\nProve He and Post's conjecture that the limit exists and satisfies\n\n$$\nc(01)=\\lim_{t\\to\\infty}\\frac{q_{2t+2}(01)}{q_{2t}(\\epsilon)}\n=\\frac{\\pi^2}{6}-1,\n$$\n\nwhere $\\epsilon$ is the empty word.",
@@ -36,7 +23,44 @@
           "title": "He–Post 关于两位交替队列的猜想",
           "value": "这项形式化明确规定了有限队列的更新规则、由目标词长度产生的时间偏移和归一化极限，并把原文给出的闭式值写入命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Empty input leaves the queue empty. Reading into an empty queue makes a singleton. A matching singleton head is removed. Two input bits equal to the desired word reach that word, so at t = 0 the quotient is one quarter. Each queue step changes length by one, consistent with the even input times for the length-two word and the empty word.",
+        "correspondence": {
+          "conclusion": "The real ratio of the probability of ending at zero followed by one after 2t+2 bits to the probability of ending empty after 2t bits converges to π²/6 − 1.",
+          "correspondence": "The frozen README gives the original normalization and the Lean target expresses it as Filter.Tendsto at Filter.atTop into the real neighborhood of the stated constant. The English and Simplified Chinese publication statements use identical displayed formulas and both credit Xiaoyu He and Logan Post.",
+          "definitions": "Equation (2.1) and the fair endpoint probability in Section 2.1 give the queue and probability used here. The left fold runs the greedy rule from the empty list on the ordered Boolean input, with false for zero and true for one. The endpoint subtype cardinality divided by the total number of words gives q.",
+          "hypotheses": "The input bits are independent and fair, equivalently uniform among all words of the fixed length. Natural time and the endpoint word are fixed by the statement. These choices are built into the closed proposition.",
+          "reviewer": "site-review-avc8wgu4EI3OIgkxxW7VmFRZhix8rzg1xnKeVfZNllA",
+          "scope": "The registered proposition is Conjecture 5.5 for the fixed word zero followed by one. The pinned two-run theorem and the written Basel calculation support that specialization. The theorem has its own broader scope.",
+          "source_statement": "He and Post, arXiv:2512.12077v1, Section 5, page 21, define c(w) with the shift by the length of w and state c(01) = π²/6 − 1 in Conjecture 5.5. Revision 1 pins the manuscript and target to commit 4e68bd06d910caa5a04b259569b1641d98ab3072."
+        },
+        "dependencies": "The target uses Mathlib for finite cardinality, real arithmetic and topology. The independent proof route identifies the ordered Boolean functions with the upstream length-indexed vectors, applies the pinned two-run theorem and evaluates the shifted reciprocal square series using the Basel identity.",
+        "domains": "Bits are Boolean, queue words are finite lists in order, and a length-n input assigns a Boolean to each index of Fin n. The time variable is an unbounded natural number. Probabilities, the ratio and its limit are real.",
+        "evidence": {
+          "audit_sha256": "033b6da1c8766e0a97cf453f4fc39a92e288b4eb64dbc8fc58fce4cc75ba0254",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5b5023677b4849eaa95a7e7fa898a8e9533b0c07a9772dfcba329ae7ce61b571"
+        },
+        "nonvacuity": "The denominator q at time 2t is positive for every t by Proposition 2.2. The word formed by t pairs of zeroes is also a direct witness in the denominator event, including the empty word at zero. Appending zero then one gives a witness in the numerator event for every t.",
+        "preparer": "site-publication-4e68bd06d910caa5a04b259569b1641d98ab3072",
+        "reviewer": "site-review-avc8wgu4EI3OIgkxxW7VmFRZhix8rzg1xnKeVfZNllA",
+        "source_sha256": "d301811b367c0189b11443cbebee396235c9ad7ed22ea41eb57cb3f43cf7d99f",
+        "target_digest": "3bdef92f142f12900796ff5bb1b41cb2c9a2e06ba91e9becdbaa7840f8e1e968"
+      },
+      "source": {
+        "authors": [
+          "Xiaoyu He",
+          "Logan Post"
+        ],
+        "locator": "arXiv:2512.12077v1, Section 5, page 21, Conjecture 5.5",
+        "path": "README.md",
+        "prior_credit": "Xiaoyu He and Logan Post posed the conjecture. The pinned TrureTuring development proves the general two-run limit. The final evaluation uses the classical Basel identity.",
+        "revision": "4e68bd06d910caa5a04b259569b1641d98ab3072",
+        "sha256": "d301811b367c0189b11443cbebee396235c9ad7ed22ea41eb57cb3f43cf7d99f"
+      },
+      "state": "ready",
+      "target_digest": "3bdef92f142f12900796ff5bb1b41cb2c9a2e06ba91e9becdbaa7840f8e1e968"
     }
   }
 }
